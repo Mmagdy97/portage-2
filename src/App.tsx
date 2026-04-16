@@ -31,6 +31,8 @@ import {
   ArrowLeft,
   Settings,
   Baby,
+  Moon,
+  Sun,
   Activity as ActivityIcon
 } from 'lucide-react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Cell } from 'recharts';
@@ -38,7 +40,7 @@ import { CONVERSATIONS, MESSAGES, EXERCISES, PROGRESS_METRICS, RECENT_ACTIVITIES
 import { Message, Exercise } from './types';
 
 // Components
-const Header = () => (
+const Header = ({ isDarkMode, toggleDarkMode }: { isDarkMode: boolean, toggleDarkMode: () => void }) => (
   <header className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-50 bg-surface-container/80 backdrop-blur-xl border-b border-outline-variant">
     <div className="flex items-center justify-between px-6 h-16">
       <div className="flex items-center gap-3">
@@ -51,6 +53,12 @@ const Header = () => (
         </div>
       </div>
       <div className="flex items-center gap-2">
+        <button 
+          onClick={toggleDarkMode}
+          className="p-2 rounded-full hover:bg-surface-container-high transition-colors border border-outline-variant text-on-surface-variant"
+        >
+          {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
+        </button>
         <button className="p-2 rounded-full hover:bg-surface-container-high transition-colors relative border border-outline-variant">
           <Bell size={20} className="text-on-surface-variant" />
           <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
@@ -169,10 +177,13 @@ const LoginScreen = ({ onLogin, onBack }: { onLogin: () => void, onBack: () => v
 );
 
 const App = () => {
+  const [isDarkMode, setIsDarkMode] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [authStep, setAuthStep] = useState<'welcome' | 'login'>('welcome');
   const [activeTab, setActiveTab] = useState('dashboard');
   const [selectedExercise, setSelectedExercise] = useState<Exercise | null>(null);
+
+  const toggleDarkMode = () => setIsDarkMode(!isDarkMode);
 
   const tabs = [
     { id: 'dashboard', label: 'الرئيسية', icon: ActivityIcon },
@@ -183,8 +194,8 @@ const App = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-200/50 flex flex-col items-center">
-      <div className="w-full max-w-[480px] min-h-screen bg-surface text-on-surface relative shadow-2xl pb-24 border-x border-slate-300/50 overflow-hidden">
+    <div className={`min-h-screen flex flex-col items-center transition-colors duration-500 ${isDarkMode ? 'dark bg-slate-950' : 'bg-slate-200/50'}`}>
+      <div className="w-full max-w-[480px] min-h-screen bg-surface text-on-surface relative shadow-2xl pb-24 border-x border-outline-variant overflow-hidden">
         <AnimatePresence mode="wait">
           {!isLoggedIn ? (
             <div key="auth-container" className="pt-10 h-full flex flex-col">
@@ -196,7 +207,7 @@ const App = () => {
             </div>
           ) : (
             <div key="app-content" className="h-full flex flex-col">
-              <Header />
+              <Header isDarkMode={isDarkMode} toggleDarkMode={toggleDarkMode} />
               <main className="pt-20 px-4 flex-1 overflow-y-auto no-scrollbar pb-10">
                 <AnimatePresence mode="wait">
                   {activeTab === 'dashboard' && (
