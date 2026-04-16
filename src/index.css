@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Manrope", "Noto Sans Arabic", sans-serif;
+  
+  --color-surface: #f3f7fa;
+  --color-surface-container: #ffffff;
+  --color-surface-container-low: #f8fafc;
+  --color-surface-container-high: #f1f5f9;
+  --color-surface-container-highest: #e2e8f0;
+  --color-surface-bright: #ffffff;
+  
+  --color-primary: #0d9488;
+  --color-primary-container: #ccfbf1;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #134e4a;
+  
+  --color-secondary: #6366f1;
+  --color-secondary-container: #e0e7ff;
+  
+  --color-tertiary: #6366f1;
+  --color-tertiary-container: #e0e7ff;
+  
+  --color-accent: #f59e0b;
+  
+  --color-on-surface: #1e293b;
+  --color-on-surface-variant: #64748b;
+  --color-outline-variant: #e2e8f0;
+  
+  --radius-lg: 20px;
+  --radius-xl: 30px;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-sans;
+    direction: rtl;
+  }
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+}
+
+.growth-curve-glow {
+  filter: drop-shadow(0 0 8px rgba(192, 193, 255, 0.4));
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
